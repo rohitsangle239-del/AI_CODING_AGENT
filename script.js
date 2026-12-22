@@ -299,6 +299,19 @@ async function askAI(prompt) {
 
 
 // ===============================
+// Clean Code Markers
+// ===============================
+
+function cleanCode(text){
+
+    return text
+        .replace(/^```[a-zA-Z]*\n?/, "")
+        .replace(/```\s*$/, "")
+        .trim();
+
+}
+
+// ===============================
 // Show AI Response
 // ===============================
 
@@ -308,12 +321,14 @@ async function runPrompt(prompt){
 
         setButtons(true);
 
-        const answer = await askAI(prompt);
+        const rawAnswer = await askAI(prompt);
 
-        if(!answer){
+        if(!rawAnswer){
             setButtons(false);
             return;
         }
+
+        const answer = cleanCode(rawAnswer);
 
         await typeWriter(answer);
         App.lastResponse = answer;
