@@ -199,7 +199,7 @@ function validateInput(message = "Please enter your request."){
 
 function getProviderConfig() {
 
-    const supported = ["gemini", "openrouter"];
+    const supported = ["gemini", "openrouter", "groq"];
 
     if (supported.includes(App.currentProvider())) {
 
