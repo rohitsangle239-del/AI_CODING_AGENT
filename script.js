@@ -816,4 +816,43 @@ code.addEventListener("keydown",function(e){
 
 });
 
+// ===============================
+// Model List Per Provider
+// ===============================
+
+const MODELS = {
+    openrouter: [
+        { value: "deepseek/deepseek-chat", label: "DeepSeek Chat" },
+        { value: "meta-llama/llama-3.3-70b-instruct", label: "Llama 3.3 70B" },
+        { value: "qwen/qwen3-coder", label: "Qwen Coder" },
+        { value: "mistralai/mistral-small", label: "Mistral Small" }
+    ],
+    groq: [
+        { value: "llama-3.3-70b-versatile", label: "Llama 3.3 70B" },
+        { value: "llama-3.1-8b-instant", label: "Llama 3.1 8B (Fast)" }
+    ],
+    gemini: [
+        { value: "gemini-2.0-flash", label: "Gemini 2.0 Flash" }
+    ]
+};
+
+function updateModels(){
+
+    const list = MODELS[provider.value] || [];
+
+    model.innerHTML = "";
+
+    list.forEach(m => {
+        const opt = document.createElement("option");
+        opt.value = m.value;
+        opt.textContent = m.label;
+        model.appendChild(opt);
+    });
+
+}
+
+provider.addEventListener("change", updateModels);
+
+updateModels();
+
 console.log("✅ AI Coding Agent Loaded Successfully");
